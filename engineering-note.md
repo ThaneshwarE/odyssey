@@ -4,19 +4,19 @@ About five hours across a few sessions, including testing and fixes. I used Code
 
 ## Why I picked concurrent updates
 
-Say I have a pending order open and someone in the kitchen accepts it. I can still cancel it, but I'd want to know they might've started making it before I do. So each [order action](packages/db/src/orders.ts) includes the version I was looking at. If it's out of date, the server sends back a 409 and I have to take another look.
+Say I have a pending order open and someone in the kitchen accepts it. I can still cancel it, but I'd want to know they might've started making it before I do. So each order action includes the version I was looking at. If it's out of date, the server sends back a 409 and I have to take another look.
 
-[Checkout](packages/db/src/checkout.ts) works a little differently. If I double-click submit on the same cart, I just want my receipt. Both requests use the same retry key, so I get one order.
+Checkout works a little differently. If I double-click submit on the same cart, I just want my receipt. Both requests use the same retry key, so I get one order.
 
 ## Two things that came up in testing
 
 The first one I caught just clicking around. Every time I pressed a button on an order, a red banner told me to refresh. The weird part was the order kept moving along just fine.
 
-I described it to Codex and it reproduced the issue in Chrome by slowing down the order list by 350 ms. The receipt already had the new status and the list was still one step behind. [Updating both from the same response](apps/web/src/main.tsx) fixed it. Five warnings in five clicks before the fix, zero after. We also tried having a second operator change the order first. That still gave a [real conflict](tests/concurrency.integration.ts).
+I described it to Codex and it reproduced the issue in Chrome by slowing down the order list by 350 ms. The receipt already had the new status and the list was still one step behind. Updating both from the same response fixed it. Five warnings in five clicks before the fix, zero after. We also tried having a second operator change the order first. That still gave a real conflict.
 
-The other one was a €20 delivery fee. I asked Codex to check the assistant against the examples in the brief. In [one test](tests/agent.integration.ts) we deliberately swapped the €20 minimum and the €3.50 fee in the model's reply. Both numbers were in the message, so the original check let it through as a draft.
+The other one was a €20 delivery fee. I asked Codex to check the assistant against the examples in the brief. In one test we deliberately swapped the €20 minimum and the €3.50 fee in the model's reply. Both numbers were in the message, so the original check let it through as a draft.
 
-The [check](apps/api/src/agent/run.ts) now matches each amount to the field it belongs to. If they're swapped, the assistant asks for clarification. In the [live demo](docs/traces/confirmed.json), the script approved the correct prices and checked all ten settings afterwards. Pickup stayed at €5.
+The check now matches each amount to the field it belongs to. If they're swapped, the assistant asks for clarification. In the live demo, the script approved the correct prices and checked all ten settings afterwards. Pickup stayed at €5.
 
 ## What I'd do next
 
