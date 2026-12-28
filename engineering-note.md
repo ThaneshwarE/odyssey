@@ -1,6 +1,6 @@
 # Engineering note
 
-About two hours across a few sessions, including testing and fixes. I used Codex to write and test the code in stages. I asked it to walk me through each part as we went, especially how two people could update the same order.
+About five hours across a few sessions, including testing and fixes. I used Codex to write and test the code in stages. I asked it to walk me through each part as we went, especially how two people could update the same order.
 
 ## Why I picked concurrent updates
 
