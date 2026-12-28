@@ -1,0 +1,25 @@
+{
+  "name": "@odyssey/db",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check": "tsx scripts/check.ts",
+    "migrate": "tsx scripts/manage.ts migrate",
+    "seed": "tsx scripts/manage.ts seed",
+    "show": "tsx scripts/manage.ts show",
+    "migrations": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.0",
+    "drizzle-zod": "^0.8.3",
+    "postgres": "^3.4.7",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "drizzle-kit": "^0.31.0",
+    "tsx": "^4.20.0"
+  }
+}

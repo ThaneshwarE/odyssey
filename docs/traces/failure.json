@@ -1,0 +1,21 @@
+{
+  "restaurant": "marios",
+  "provider": "Ollama",
+  "model": "qwen3:1.7b",
+  "clock": "2026-07-11T18:20:00Z",
+  "message": "Inspect order M-9999.",
+  "response": {
+    "outcome": "failed",
+    "message": "Order not found.",
+    "trace": {
+      "tool": "inspect_order",
+      "arguments": {
+        "orderId": "M-9999"
+      },
+      "result": {
+        "code": "ORDER_NOT_FOUND",
+        "message": "Order not found."
+      }
+    }
+  }
+}

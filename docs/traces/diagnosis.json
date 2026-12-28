@@ -1,0 +1,33 @@
+{
+  "restaurant": "sakura",
+  "provider": "Ollama",
+  "model": "qwen3:1.7b",
+  "clock": "2026-07-11T18:20:00Z",
+  "message": "Why can't customers place delivery orders right now?",
+  "response": {
+    "outcome": "answered",
+    "message": "Delivery is disabled. The delivery minimum is €25.00 before fees. 2 of 3 menu items are available.",
+    "trace": {
+      "tool": "diagnose",
+      "arguments": {
+        "fulfillment": "delivery"
+      },
+      "result": {
+        "method": "delivery",
+        "blockers": [
+          {
+            "code": "DELIVERY_DISABLED",
+            "message": "Delivery is disabled."
+          }
+        ],
+        "timezone": "Europe/Lisbon",
+        "preparationMinutes": 35,
+        "fulfillAt": "2026-07-11T18:55:00.000Z",
+        "minimumCents": 2500,
+        "availableItems": 2,
+        "totalItems": 3,
+        "cartProvided": false
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@odyssey/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "contract": "tsx scripts/contract.ts",
+    "demo:checkout": "tsx scripts/demo-checkout.ts",
+    "demo:lifecycle": "tsx scripts/demo-lifecycle.ts",
+    "demo:agent": "tsx scripts/demo-agent.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^1.5.0",
+    "hono": "^4.12.0",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.0",
+    "wrangler": "^4.80.0"
+  }
+}

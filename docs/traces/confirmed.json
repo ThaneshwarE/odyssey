@@ -1,0 +1,54 @@
+{
+  "restaurant": "marios",
+  "provider": "Ollama",
+  "model": "qwen3:1.7b",
+  "clock": "2026-07-11T18:20:00Z",
+  "message": "Set the delivery minimum to €20 and the fee to €3.50. Leave pickup unchanged.",
+  "response": {
+    "outcome": "pending",
+    "proposal": {
+      "id": "63658203-5ce4-482d-ab88-91dcc035139d",
+      "kind": "settings_patch",
+      "changes": {
+        "deliveryMinimumCents": 2000,
+        "deliveryFeeCents": 350
+      },
+      "expectedVersion": 1,
+      "orderId": null,
+      "before": {
+        "deliveryMinimumCents": 1500,
+        "deliveryFeeCents": 300
+      },
+      "after": {
+        "deliveryMinimumCents": 2000,
+        "deliveryFeeCents": 350
+      }
+    },
+    "message": "Delivery minimum €15.00 → €20.00. Delivery fee €3.00 → €3.50. Confirm these changes?",
+    "trace": {
+      "tool": "propose_delivery",
+      "arguments": {
+        "deliveryMinimumEuros": 20,
+        "deliveryFeeEuros": 3.5
+      },
+      "result": {
+        "proposalId": "63658203-5ce4-482d-ab88-91dcc035139d",
+        "status": "pending"
+      }
+    }
+  },
+  "fixtureOperator": {
+    "decision": "confirm"
+  },
+  "outcome": {
+    "id": "63658203-5ce4-482d-ab88-91dcc035139d",
+    "status": "confirmed",
+    "version": 2,
+    "changes": {
+      "deliveryFeeCents": 350,
+      "deliveryMinimumCents": 2000
+    }
+  },
+  "verifiedPickupMinimumCents": 500,
+  "onlyExpectedChanges": true
+}
